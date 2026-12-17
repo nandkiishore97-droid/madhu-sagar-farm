@@ -1,6 +1,5 @@
-// IMPORTANT: Replace this with the farmhouse owner's WhatsApp number.
- // Use country code + number, digits only. Example for India: 919876543210
-const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+// Farmhouse owner's WhatsApp number (country code + number, digits only).
+const WHATSAPP_NUMBER = "918815581903";
 
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
@@ -20,10 +19,6 @@ dateInput.min = new Date().toISOString().split("T")[0];
 
 document.getElementById("booking-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  if (WHATSAPP_NUMBER.includes("X")) {
-    alert("Please add the farmhouse WhatsApp number in script.js before accepting enquiries.");
-    return;
-  }
   const data = new FormData(event.currentTarget);
   const message = [
     "Hello Madhu Sagar Farm! I'd like to enquire about a booking.",
