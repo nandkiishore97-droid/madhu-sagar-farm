@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#15251d">
+  <title>Admin | Madhu Sagar Farm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{min-height:100vh;background:#f4f1e9}.admin-wrap{max-width:1100px;margin:0 auto;padding:125px 24px 70px}
+    .admin-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:35px}
+    .admin-top h1{font:500 clamp(32px,5vw,48px) "Playfair Display",serif;margin:0;color:#15251d}
+    .admin-card{background:#fff;padding:28px;border:1px solid #e7e5dc;margin-bottom:22px}
+    .admin-card h2{font:500 25px "Playfair Display",serif;margin:0 0 18px}
+    .login-box{max-width:430px;margin:30px auto}
+    .admin-card label{display:block;font-size:11px;font-weight:700;margin:14px 0}
+    .admin-card input{display:block;width:100%;padding:13px;border:1px solid #d9ddd4;margin-top:7px;font:14px "DM Sans",sans-serif}
+    .admin-button{background:#15251d;color:white;border:0;padding:12px 18px;cursor:pointer;font-weight:600}
+    .admin-button:disabled{opacity:.5;cursor:wait}.muted{color:#747b70;font-size:12px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+    .stat{background:#e8e4d9;padding:18px}.stat strong{display:block;font:28px "Playfair Display",serif;color:#15251d}.stat span{font-size:10px;color:#687264}
+    .table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px;min-width:700px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #e7e8e1;vertical-align:top}th{font-size:9px;letter-spacing:1px;color:#778071}
+    td select{padding:8px;border:1px solid #d8ddd4;background:white}td a{color:#27613e;text-decoration:underline}
+    .hidden{display:none!important}#message{font-size:12px;margin-top:12px;color:#64745f}
+    @media(max-width:600px){.admin-wrap{padding:105px 14px 40px}.admin-card{padding:20px}.stats{grid-template-columns:1fr 1fr}.admin-top{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">MS</span><span><strong>Madhu Sagar</strong><small>F A R M</small></span></a>
+  <a class="nav-cta" href="index.html">View website ↗</a>
+</header>
+<main class="admin-wrap">
+  <div class="admin-top"><div><p class="eyebrow dark">PRIVATE BOOKING MANAGEMENT</p><h1>Admin dashboard</h1></div><button id="logout" class="admin-button hidden">Log out</button></div>
+  <section id="login-panel" class="admin-card login-box">
+    <h2>Owner sign in</h2>
+    <p class="muted">Sign in with the admin email and password you create in Supabase.</p>
+    <form id="login-form">
+      <label>Email<input name="email" type="email" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="admin-button" type="submit">Sign in</button>
+    </form>
+    <p id="message" role="status"></p>
+  </section>
+  <section id="dashboard" class="hidden">
+    <div class="stats">
+      <div class="stat"><strong id="total">0</strong><span>TOTAL ENQUIRIES</span></div>
+      <div class="stat"><strong id="new-count">0</strong><span>NEW ENQUIRIES</span></div>
+      <div class="stat"><strong id="confirmed-count">0</strong><span>CONFIRMED</span></div>
+    </div>
+    <div class="admin-card">
+      <div class="admin-top"><div><h2>Booking enquiries</h2><p class="muted">New enquiries appear here after customers submit the website form.</p></div><button id="refresh" class="admin-button">Refresh</button></div>
+      <p id="dashboard-message" class="muted" role="status"></p>
+      <div class="table-wrap"><table><thead><tr><th>DATE RECEIVED</th><th>CUSTOMER</th><th>PHONE</th><th>CHECK-IN</th><th>GUESTS</th><th>MESSAGE</th><th>STATUS</th></tr></thead><tbody id="booking-rows"></tbody></table></div>
+    </div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
