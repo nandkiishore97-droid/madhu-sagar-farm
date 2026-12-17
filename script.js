@@ -27,6 +27,8 @@ document.getElementById("booking-form").addEventListener("submit", (event) => {
     `Check-in: ${data.get("checkin")}`,
     `Guests: ${data.get("guests")}`,
     `Message: ${data.get("message") || "—"}`
-  ].join("\\n");
+  ].join("\n");
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+  // Also submit the booking to the private Google Sheet through the Apps Script endpoint.
+  event.currentTarget.submit();
 });
