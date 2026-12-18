@@ -25,6 +25,7 @@ document.getElementById("booking-form").addEventListener("submit", (event) => {
     `Name: ${data.get("name")}`,
     `Phone: ${data.get("phone")}`,
     `Check-in: ${data.get("checkin")}`,
+    `Booking slot: ${data.get("slot")}`,
     `Guests: ${data.get("guests")}`,
     `Message: ${data.get("message") || "—"}`
   ].join("\n");
