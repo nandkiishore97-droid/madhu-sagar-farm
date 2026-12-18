@@ -1,5 +1,5 @@
 // Farmhouse owner's WhatsApp number (country code + number, digits only).
-const WHATSAPP_NUMBER = "918815581903";
+const WHATSAPP_NUMBER = "918770255192";
 
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
