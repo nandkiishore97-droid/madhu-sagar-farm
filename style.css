@@ -10,3 +10,21 @@
   height: 1px !important;
   overflow: hidden !important;
 }
+
+
+/* Booking slot availability */
+.availability-status{margin:-4px 0 22px;padding:16px;background:#f5f6f1;border:1px solid #e2e7dd;border-radius:8px}
+.availability-hint,.availability-loading,.availability-error{font-size:11px;line-height:1.6;margin:0;color:#737c70}
+.availability-heading{font-size:10px;font-weight:700;letter-spacing:.5px;margin:0 0 12px;color:#53634f}
+.availability-grid{display:grid;gap:8px}
+.availability-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 11px;background:#fff;border:1px solid #e7eae3;border-radius:6px}
+.availability-item-details strong,.availability-item-details small{display:block}
+.availability-item-details strong{font-size:11px;color:#26372b}
+.availability-item-details small{font-size:9px;color:#858d81;margin-top:3px}
+.availability-badge{display:inline-block;flex:0 0 auto;padding:6px 8px;border-radius:20px;font-size:9px;font-weight:700}
+.availability-badge.available{background:#e4f2e6;color:#26723b}
+.availability-badge.waiting{background:#fff0d8;color:#95600b}
+.availability-badge.unavailable{background:#f9e4e2;color:#a63831}
+.selected-slot-message{font-size:10px;line-height:1.5;color:#687365;margin:12px 0 0}
+.availability-error{color:#a63831}
+.booking-form button:disabled{opacity:.65;cursor:wait}
