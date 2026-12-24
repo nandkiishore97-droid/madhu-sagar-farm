@@ -133,12 +133,15 @@
         </div>
         <label>Booking slot
           <select name="slot" required>
-            <option value="" disabled selected>Select a booking slot</option>
-            <option value="Day (9:00 AM - 7:00 PM)">Day — 9:00 AM to 7:00 PM</option>
-            <option value="Night (9:00 PM - 7:00 AM)">Night — 9:00 PM to 7:00 AM</option>
-            <option value="Full 24 Hours">Full 24 Hours</option>
+            <option value="" disabled selected>Select a date first</option>
+            <option value="Day (9:00 AM - 7:00 PM)" disabled>Day — 9:00 AM to 7:00 PM</option>
+            <option value="Night (9:00 PM - 7:00 AM)" disabled>Night — 9:00 PM to 7:00 AM</option>
+            <option value="Full 24 Hours" disabled>Full 24 Hours</option>
           </select>
         </label>
+        <div id="availability-status" class="availability-status" aria-live="polite">
+          <p class="availability-hint">Choose a check-in date to see Day, Night and Full 24 Hours availability.</p>
+        </div>
         <label>Anything else? <textarea name="message" rows="3" placeholder="Tell us about your plans (optional)"></textarea></label>
         <div class="form-honeypot" aria-hidden="true">
           <label>Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
