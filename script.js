@@ -162,7 +162,7 @@ function renderAvailability(data) {
     if (!slot) return;
 
     const status = safeStatus(data.slots[slot.key]);
-    option.disabled = status !== "Available";
+    option.disabled = status === "Unavailable";
     option.textContent = slot.label + " — " + status;
   });
 
@@ -184,7 +184,7 @@ function updateSelectedSlotMessage() {
   }
 
   if (!slotSelect.value) {
-    message.textContent = "Select one of the available slots to continue.";
+    message.textContent = "Select an available or waiting slot to send your booking request.";
     return;
   }
 
@@ -193,9 +193,11 @@ function updateSelectedSlotMessage() {
     ? safeStatus(latestAvailability.slots[slot.key])
     : "Unavailable";
 
-  message.textContent = status === "Available"
-    ? "This slot is available. You can continue with your enquiry."
-    : "This slot is " + status + ". Please choose another slot.";
+  message.textContent = status === "Unavailable"
+    ? "This slot is already confirmed and unavailable. Please choose another slot."
+    : status === "Waiting for Confirmation"
+      ? "This slot has a pending request. You can still send your request; the farm will confirm availability."
+      : "This slot is available. You can continue with your enquiry.";
 }
 
 async function refreshAvailability() {
@@ -243,7 +245,7 @@ if (bookingForm) {
     event.preventDefault();
 
     if (!dateInput?.value || !slotSelect?.value) {
-      alert("Please select a date and an available booking slot.");
+      alert("Please select a date and a booking slot.");
       return;
     }
 
@@ -264,11 +266,9 @@ if (bookingForm) {
         ? safeStatus(data.slots[selectedSlot.key])
         : "Unavailable";
 
-      if (status !== "Available") {
+      if (status === "Unavailable") {
         if (whatsappWindow) whatsappWindow.close();
-        alert(status === "Waiting for Confirmation"
-          ? "This slot is currently waiting for confirmation. Please choose another available slot."
-          : "Sorry, this slot is no longer available. Please choose another slot.");
+        alert("Sorry, this slot is already confirmed and unavailable. Please choose another slot.");
         return;
       }
 
