@@ -60,3 +60,30 @@
   .new-year-capacity{text-align:center}
   .new-year-cta{justify-content:center;width:100%;max-width:310px}
 }
+
+
+/* Subtle celebration motion — keeps the existing section and content unchanged */
+.new-year-feature{isolation:isolate}
+.new-year-inner{animation:ny-rise 1.05s cubic-bezier(.2,.75,.25,1) both}
+.new-year-topline{animation:ny-fade 1.2s ease both}
+.new-year-feature h2{ text-shadow:0 0 24px rgba(212,189,139,.14);animation:ny-title 1.35s ease both}
+.new-year-feature h2 em{ text-shadow:0 0 28px rgba(212,189,139,.28)}
+.new-year-description{animation:ny-fade 1.5s .12s both}
+.new-year-highlights{animation:ny-fade 1.5s .2s both}
+.new-year-bottom{animation:ny-fade 1.5s .28s both}
+.new-year-ornament{animation:ny-orbit 24s linear infinite}
+.new-year-feature:before,.new-year-feature:after{content:"";position:absolute;z-index:0;width:5px;height:5px;border-radius:50%;background:#e4cf9e;box-shadow:0 0 12px 4px rgba(228,207,158,.28);opacity:0;pointer-events:none;animation:ny-twinkle 4.8s ease-in-out infinite}
+.new-year-feature:before{top:22%;left:12%}
+.new-year-feature:after{right:15%;bottom:22%;animation-delay:2.2s}
+.new-year-cta{box-shadow:0 0 0 rgba(212,189,139,0);animation:ny-cta-glow 3.2s ease-in-out infinite}
+.new-year-cta:hover{box-shadow:0 0 28px rgba(212,189,139,.32)}
+@keyframes ny-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ny-fade{from{opacity:0}to{opacity:1}}
+@keyframes ny-title{from{opacity:0;transform:translateY(12px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes ny-orbit{from{transform:rotate(18deg) scale(1)}50%{transform:rotate(198deg) scale(1.08)}to{transform:rotate(378deg) scale(1)}}
+@keyframes ny-twinkle{0%,100%{opacity:0;transform:scale(.6)}45%{opacity:.8;transform:scale(1.2)}}
+@keyframes ny-cta-glow{0%,100%{box-shadow:0 0 0 rgba(212,189,139,0)}50%{box-shadow:0 0 20px rgba(212,189,139,.2)}}
+@media(prefers-reduced-motion:reduce){
+  .new-year-inner,.new-year-topline,.new-year-feature h2,.new-year-description,.new-year-highlights,.new-year-bottom,.new-year-ornament,.new-year-feature:before,.new-year-feature:after,.new-year-cta{animation:none!important}
+  .new-year-cta{transition:none}
+}
