@@ -128,3 +128,54 @@ body.party-entered .new-year-feature:after{animation-delay:2.2s}
 body.party-entered .new-year-cta{animation:ny-cta-glow 3.2s ease-in-out infinite}
 @media(max-width:600px){.party-welcome-card{padding:42px 15px}.party-welcome-brand{font-size:8px;letter-spacing:2px}.party-welcome-date{font-size:8px;letter-spacing:1.4px}.party-welcome-foot{font-size:6px;letter-spacing:1.3px}}
 @media(prefers-reduced-motion:reduce){.party-welcome-card,.party-welcome-star{animation:none}.party-welcome,.party-enter-button{transition:none}}
+
+
+/* One-time 5.6-second New Year feature entrance, triggered only when visible */
+.new-year-feature .new-year-inner,
+.new-year-feature .new-year-topline,
+.new-year-feature .new-year-kicker,
+.new-year-feature h2,
+.new-year-feature .new-year-description,
+.new-year-feature .new-year-highlights,
+.new-year-feature .new-year-bottom {
+  animation:none !important;
+  opacity:1;
+}
+.new-year-feature .new-year-ornament,
+.new-year-feature:before,
+.new-year-feature:after,
+.new-year-feature .new-year-cta {
+  animation:none !important;
+}
+.new-year-feature.is-visible .new-year-inner {
+  animation:ny-gentle-arrive 5.6s ease-out both !important;
+}
+.new-year-feature.is-visible .new-year-topline { animation:ny-soft-reveal .75s .12s ease-out both !important; }
+.new-year-feature.is-visible .new-year-kicker { animation:ny-soft-reveal .8s .35s ease-out both !important; }
+.new-year-feature.is-visible h2 { animation:ny-soft-title 1.15s .55s ease-out both !important; }
+.new-year-feature.is-visible .new-year-description { animation:ny-soft-reveal .9s 1s ease-out both !important; }
+.new-year-feature.is-visible .new-year-highlights { animation:ny-soft-reveal .9s 1.35s ease-out both !important; }
+.new-year-feature.is-visible .new-year-bottom { animation:ny-soft-reveal 1s 1.7s ease-out both !important; }
+.new-year-feature.is-visible .new-year-ornament { animation:ny-ornament-settle 5.6s ease-out both !important; }
+.new-year-feature.is-visible:before { animation:ny-single-twinkle 2s .8s ease-in-out both !important; }
+.new-year-feature.is-visible:after { animation:ny-single-twinkle 2s 1.7s ease-in-out both !important; }
+@keyframes ny-gentle-arrive {
+  0% { transform:translateY(12px); }
+  18%,100% { transform:translateY(0); }
+}
+@keyframes ny-soft-reveal {
+  from { opacity:0; transform:translateY(9px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes ny-soft-title {
+  from { opacity:0; transform:translateY(10px); text-shadow:0 0 0 rgba(212,189,139,0); }
+  to { opacity:1; transform:translateY(0); text-shadow:0 0 24px rgba(212,189,139,.14); }
+}
+@keyframes ny-ornament-settle {
+  from { transform:rotate(0deg) scale(.96); opacity:.02; }
+  to { transform:rotate(18deg) scale(1); opacity:.07; }
+}
+@keyframes ny-single-twinkle {
+  0%,100% { opacity:0; transform:scale(.65); }
+  45% { opacity:.75; transform:scale(1.15); }
+}
