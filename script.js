@@ -331,25 +331,33 @@ if (partyWelcome && partyEnterButton) {
 }
 
 
-// Reveal the New Year event section with one short animation when it enters view.
+// Reveal the New Year event section whenever it scrolls into view.
+// Do not gate this on the welcome-pass click: IntersectionObserver may fire
+// before the visitor taps, and would otherwise never fire again.
 const newYearFeature = document.getElementById("new-year-2027");
-if (newYearFeature && "IntersectionObserver" in window) {
-  const newYearObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting && document.body.classList.contains("party-entered")) {
-        newYearFeature.classList.add("is-visible");
+if (newYearFeature) {
+  const revealNewYearFeature = () => {
+    newYearFeature.classList.add("is-visible");
+  };
+
+  if ("IntersectionObserver" in window) {
+    const newYearObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        revealNewYearFeature();
         newYearObserver.disconnect();
       }
-    });
-  }, { threshold: 0.2 });
-
-  newYearObserver.observe(newYearFeature);
-
-  partyEnterButton?.addEventListener("click", () => {
-    const bounds = newYearFeature.getBoundingClientRect();
-    if (bounds.top < window.innerHeight && bounds.bottom > 0) {
-      newYearFeature.classList.add("is-visible");
-      newYearObserver.disconnect();
-    }
-  }, { once: true });
+    }, { threshold: 0.12 });
+    newYearObserver.observe(newYearFeature);
+  } else {
+    // Fallback for older browsers.
+    const checkNewYearVisibility = () => {
+      const bounds = newYearFeature.getBoundingClientRect();
+      if (bounds.top < window.innerHeight * 0.9 && bounds.bottom > 0) {
+        revealNewYearFeature();
+        window.removeEventListener("scroll", checkNewYearVisibility);
+      }
+    };
+    window.addEventListener("scroll", checkNewYearVisibility, { passive: true });
+    checkNewYearVisibility();
+  }
 }
