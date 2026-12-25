@@ -329,3 +329,27 @@ if (partyWelcome && partyEnterButton) {
     window.setTimeout(() => partyWelcome.remove(), 1000);
   }, { once: true });
 }
+
+
+// Reveal the New Year event section with one short animation when it enters view.
+const newYearFeature = document.getElementById("new-year-2027");
+if (newYearFeature && "IntersectionObserver" in window) {
+  const newYearObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && document.body.classList.contains("party-entered")) {
+        newYearFeature.classList.add("is-visible");
+        newYearObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.2 });
+
+  newYearObserver.observe(newYearFeature);
+
+  partyEnterButton?.addEventListener("click", () => {
+    const bounds = newYearFeature.getBoundingClientRect();
+    if (bounds.top < window.innerHeight && bounds.bottom > 0) {
+      newYearFeature.classList.add("is-visible");
+      newYearObserver.disconnect();
+    }
+  }, { once: true });
+}
