@@ -303,3 +303,29 @@ if (bookingForm) {
     }
   });
 }
+
+
+// New Year welcome pass: visitor tap unlocks music and reveals the celebration.
+document.body.classList.add("party-welcome-open");
+const partyWelcome = document.getElementById("party-welcome");
+const partyEnterButton = document.getElementById("party-enter-button");
+const newYearAudio = document.getElementById("new-year-audio");
+
+if (partyWelcome && partyEnterButton) {
+  partyEnterButton.addEventListener("click", () => {
+    document.body.classList.remove("party-welcome-open");
+    document.body.classList.add("party-entered");
+
+    if (newYearAudio) {
+      newYearAudio.volume = 0.75;
+      const playAttempt = newYearAudio.play();
+      if (playAttempt && typeof playAttempt.catch === "function") {
+        playAttempt.catch(() => {
+          console.warn("Add new-year-party.mp3 to the website repository to enable the party music.");
+        });
+      }
+    }
+
+    window.setTimeout(() => partyWelcome.remove(), 1000);
+  }, { once: true });
+}
